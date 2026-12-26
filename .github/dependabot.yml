@@ -12,13 +12,6 @@ updates:
     # commit-message:
     #   prefix: "npm"
     #   include: "scope"
-  - package-ecosystem: "docker"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    # commit-message:
-    #   prefix: "docker"
-    #   include: "scope"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:

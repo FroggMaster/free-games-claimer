@@ -37,7 +37,7 @@ export const datetime = (d = new Date()) => datetimeUTC(new Date(d.getTime() - d
 export const filenamify = s => s.replaceAll(':', '.').replace(/[^a-z0-9 _\-.]/gi, '_'); // alternative: https://www.npmjs.com/package/filenamify - On Unix-like systems, / is reserved. On Windows, <>:"/\|?* along with trailing periods are reserved.
 
 export const handleSIGINT = (context = null) => process.on('SIGINT', async () => { // e.g. when killed by Ctrl-C
-  console.error('\nInterrupted by SIGINT. Exit!'); // Exception shows where the script was:\n'); // killed before catch in docker...
+  console.error('\nInterrupted by SIGINT. Exit!'); // Exception shows where the script was:\n'); // killed before the catch block ran...
   process.exitCode = 130; // 128+SIGINT to indicate to parent that process was killed
   if (context) await context.close(); // in order to save recordings also on SIGINT, we need to disable Playwright's handleSIGINT and close the context ourselves
 });
